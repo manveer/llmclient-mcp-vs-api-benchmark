@@ -1,0 +1,24 @@
+{
+  "classification": "redacted public export",
+  "private_originals_modified": false,
+  "files_copied": 1451,
+  "redactions": {
+    "private_provider_headers": 2173,
+    "opaque_provider_signatures": 140
+  },
+  "credential_scan": "passed",
+  "preserved": [
+    "executed Python source",
+    "usage metadata",
+    "model versions",
+    "HTTP method/status",
+    "tool arguments/results",
+    "remote verification"
+  ],
+  "provider_response_headers_retained": [
+    "content-type",
+    "date",
+    "x-litellm-attempted-fallbacks",
+    "x-litellm-attempted-retries"
+  ]
+}

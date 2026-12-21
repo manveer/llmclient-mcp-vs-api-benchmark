@@ -1,0 +1,14 @@
+{
+  "status": "transport-integration pilot retained; excluded from measured suite",
+  "failure": "Hosted MCP returned HTTP400/-32020 for missing Mcp-Param-owner on schema-annotated owner argument",
+  "cause": "client did not yet translate x-mcp-header annotations into Mcp-Param-* HTTP headers",
+  "completed_runs": [
+    "round-01-deterministic_rest",
+    "round-01-custom_rest_tools",
+    "round-01-mcp_all"
+  ],
+  "interrupted_run": "round-01-mcp_issues",
+  "interruption": "KeyboardInterrupt during provider call after identifying client integration defect; captured successful-response usage excludes the interrupted attempt; interrupted attempt usage unknown",
+  "not_evidence_of": "agent selection failure or general MCP/provider unreliability",
+  "application_or_provider_retry": false
+}

@@ -1,0 +1,154 @@
+{
+  "metric": "physical nonblank, non-comment lines within named AST regions; docstrings included",
+  "correction_to_original": "The original integration-loc omitted deterministic summary extraction; this supplement includes it without changing the executed source or original report.",
+  "limits": "Describes this handwritten harness, not SDK-based implementation effort. Shared model loop, recorder, fixture setup/reset/oracle and reporting excluded; imports/module constants excluded. Common infrastructure is separately itemized, not silently assigned to one path.",
+  "groups": {
+    "deterministic_task_including_extraction": {
+      "lines": 16,
+      "regions": [
+        {
+          "file": "fixture.py",
+          "symbol": "summary",
+          "start_line": 19,
+          "end_line": 26,
+          "lines": 8
+        },
+        {
+          "file": "fixture.py",
+          "symbol": "deterministic",
+          "start_line": 107,
+          "end_line": 114,
+          "lines": 8
+        }
+      ]
+    },
+    "custom_tool_schemas_and_adapter": {
+      "lines": 26,
+      "regions": [
+        {
+          "file": "adapters.py",
+          "symbol": "custom_catalogue",
+          "start_line": 6,
+          "end_line": 17,
+          "lines": 12
+        },
+        {
+          "file": "adapters.py",
+          "symbol": "CustomREST",
+          "start_line": 54,
+          "end_line": 68,
+          "lines": 14
+        }
+      ]
+    },
+    "mcp_tool_adapter": {
+      "lines": 6,
+      "regions": [
+        {
+          "file": "adapters.py",
+          "symbol": "HostedMCP",
+          "start_line": 71,
+          "end_line": 77,
+          "lines": 6
+        }
+      ]
+    },
+    "rest_client_shared_by_direct_and_custom": {
+      "lines": 33,
+      "regions": [
+        {
+          "file": "transport.py",
+          "symbol": "REST",
+          "start_line": 72,
+          "end_line": 110,
+          "lines": 33
+        }
+      ]
+    },
+    "mcp_protocol_client": {
+      "lines": 90,
+      "regions": [
+        {
+          "file": "transport.py",
+          "symbol": "MCP",
+          "start_line": 113,
+          "end_line": 205,
+          "lines": 90
+        }
+      ]
+    },
+    "common_http_auth_header_redaction_and_id_validation": {
+      "lines": 32,
+      "regions": [
+        {
+          "file": "transport.py",
+          "symbol": "HTTP",
+          "start_line": 47,
+          "end_line": 69,
+          "lines": 22
+        },
+        {
+          "file": "transport.py",
+          "symbol": "github_token",
+          "start_line": 17,
+          "end_line": 19,
+          "lines": 3
+        },
+        {
+          "file": "transport.py",
+          "symbol": "safe_headers",
+          "start_line": 22,
+          "end_line": 24,
+          "lines": 3
+        },
+        {
+          "file": "transport.py",
+          "symbol": "issue_number",
+          "start_line": 27,
+          "end_line": 30,
+          "lines": 4
+        }
+      ]
+    },
+    "common_agent_schema_projection": {
+      "lines": 9,
+      "regions": [
+        {
+          "file": "provider.py",
+          "symbol": "clean_schema",
+          "start_line": 17,
+          "end_line": 23,
+          "lines": 6
+        },
+        {
+          "file": "provider.py",
+          "symbol": "declarations",
+          "start_line": 26,
+          "end_line": 28,
+          "lines": 3
+        }
+      ]
+    },
+    "fixture_scope_guard_excluded_from_integration_totals": {
+      "lines": 30,
+      "regions": [
+        {
+          "file": "adapters.py",
+          "symbol": "Guard",
+          "start_line": 20,
+          "end_line": 51,
+          "lines": 30
+        }
+      ]
+    }
+  },
+  "task_plus_selected_protocol_client": {
+    "deterministic_rest": 49,
+    "custom_rest_tools": 59,
+    "hosted_mcp": 96
+  },
+  "shared_dependencies_not_in_those_subtotals": {
+    "all_paths_http_auth_redaction_id_validation": 32,
+    "both_model_paths_schema_projection": 9
+  }
+}

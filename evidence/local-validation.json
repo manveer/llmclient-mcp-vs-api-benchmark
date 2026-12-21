@@ -1,0 +1,7 @@
+{
+  "compile": "pass",
+  "allowed_scope_cases": 3,
+  "rejected_scope_cases": 7,
+  "wrong_seed_and_label_loss_allowed_for_independent_oracle": true,
+  "network_calls": 0
+}

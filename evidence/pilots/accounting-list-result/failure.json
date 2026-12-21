@@ -1,0 +1,9 @@
+{
+  "status": "failed pilot retained; excluded from measured suite",
+  "failure": "AttributeError: list object has no attribute get while aggregating custom tool result errors after remote verification",
+  "stage": "post-task result accounting",
+  "scope": "round-01 deterministic REST completed and recorded; round-01 custom REST tool run completed remote verification but result.json was not written; no MCP measured arm started",
+  "task_wall_seconds_for_custom": null,
+  "reason_unknown": "timer values existed only in the terminated process",
+  "application_or_provider_retry": false
+}

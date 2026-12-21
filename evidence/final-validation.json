@@ -1,0 +1,10 @@
+{
+  "measured_runs": 20,
+  "strict_successes": 20,
+  "frozen_source_matches": true,
+  "all_starting_snapshots_have_zero_comments_and_no_triaged_label": true,
+  "model_versions_consistent": true,
+  "mcp_revision_consistent": true,
+  "offline_aggregate_matches": true,
+  "new_network_or_model_calls": 0
+}

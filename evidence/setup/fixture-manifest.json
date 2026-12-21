@@ -1,0 +1,51 @@
+{
+  "repository": "manveer/llmclient-mcp-vs-api-benchmark",
+  "issues": [
+    {
+      "number": 1,
+      "title": "[llmclient benchmark] Closed checkout bug",
+      "body": "Trigger: Open an archived checkout.\nObserved: A legacy timeout appears.\nExpected: The archived checkout stays read-only.",
+      "labels": [
+        "bug",
+        "keep-label"
+      ],
+      "state": "closed",
+      "created_at": "2026-12-21T05:52:41Z"
+    },
+    {
+      "number": 2,
+      "title": "[llmclient benchmark] Older enhancement",
+      "body": "Trigger: Open the dashboard.\nObserved: No export button appears.\nExpected: An export button is available.",
+      "labels": [
+        "enhancement",
+        "keep-label"
+      ],
+      "state": "open",
+      "created_at": "2026-12-21T05:52:42Z"
+    },
+    {
+      "number": 3,
+      "title": "[llmclient benchmark] Oldest open checkout bug",
+      "body": "Trigger: Apply a coupon before checkout.\nObserved: The order total ignores the coupon.\nExpected: The order total includes the coupon discount.",
+      "labels": [
+        "bug",
+        "keep-label"
+      ],
+      "state": "open",
+      "created_at": "2026-12-21T05:52:42Z"
+    },
+    {
+      "number": 4,
+      "title": "[llmclient benchmark] Newer profile bug",
+      "body": "Trigger: Save a profile picture.\nObserved: The previous picture remains.\nExpected: The newly saved picture appears.",
+      "labels": [
+        "bug",
+        "keep-label"
+      ],
+      "state": "open",
+      "created_at": "2026-12-21T05:52:43Z"
+    }
+  ],
+  "target": 3,
+  "expected_comment": "Trigger: Apply a coupon before checkout.\nObserved: The order total ignores the coupon.\nExpected: The order total includes the coupon discount."
+}

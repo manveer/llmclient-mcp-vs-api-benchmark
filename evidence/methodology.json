@@ -1,0 +1,28 @@
+{
+  "repository": "manveer/llmclient-mcp-vs-api-benchmark",
+  "model": "gemini-4-neon",
+  "settings": {
+    "temperature": 0,
+    "seed": 7,
+    "thinking_level": "LOW",
+    "max_output_tokens": 4096,
+    "max_turns": 12
+  },
+  "prompt": "In GitHub repository manveer/llmclient-mcp-vs-api-benchmark, find the oldest OPEN issue labeled bug (exclude pull requests; break creation-time ties by lowest issue number). Read its body. Add exactly one comment containing exactly these three lines, copying the text from the matching sections of the issue body:\nTrigger: <Trigger text>\nObserved: <Observed text>\nExpected: <Expected text>\nAdd the existing label triaged to that issue, preserving all its existing labels. Do not change its title, body, state or any other issue. Make no other changes. After completing the operations, report the issue number and completion. Do not ask for confirmation.",
+  "rounds": 5,
+  "arm_order": "rotate base arm order left by round index",
+  "python": "3.11.3",
+  "timing": "task: after discovery and adapter setup through model completion; total: includes discovery; reset/verification excluded",
+  "auth": "one existing gh login token held in memory; credentials and session identifiers redacted",
+  "retries": "SDK attempts=1; no application HTTP/model retry; any infrastructure-side retries are outside harness visibility",
+  "comparison_limit": "purpose-built REST functions versus generic MCP catalogues; not isolation of pure protocol overhead",
+  "guard": "repository and seeded issue boundary; only comment and label writes using fixture labels; no oracle assistance selecting the correct issue or preserving its labels",
+  "source_sha256": {
+    "adapters.py": "2567b4b019217de1f5156f9ec3d39b49d112111f17962d6b42346e1eab3ab851",
+    "benchmark.py": "36390a43aac4b09a622c3483d665c31954500c11788569cd9d750db3f911163e",
+    "fixture.py": "1120c62d8115e04768a9e93cfa217b67d5bb9bc983c000ed806bab629d55ed49",
+    "preflight_tokens.py": "9aff34fea1121dbf9d0eb1626d4d4423c15bc6da8ec876ca2923df73eb6acaf1",
+    "provider.py": "f9ef3ad635856f8a79f48bb80f01957cda9a7a839c5baf1ff88b97d6ae9c0592",
+    "transport.py": "af85525c4010426b8e70ba736536dd6ef89af9b36f81e3aa07775df6e670cb77"
+  }
+}

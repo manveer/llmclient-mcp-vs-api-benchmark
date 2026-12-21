@@ -1,0 +1,6 @@
+{
+  "offline_report_matches_saved_smoke_summary": true,
+  "redaction_preserves_function_calls_and_usage": true,
+  "redaction_removes_sample_thought_text_signatures_private_headers": true,
+  "network_calls": 0
+}

@@ -1,0 +1,117 @@
+{
+  "method": "actual generate_content prompt_token_count difference from identical no-tools prompt",
+  "limits": "one no-execution preflight per configuration; includes provider tool-format overhead; not a per-run cached-token or billing claim",
+  "rows": [
+    {
+      "arm": "no_tools",
+      "prompt": "Reply OK without calling tools.",
+      "declared_tools": 0,
+      "model_version": "gemini-4-neon",
+      "usage": {
+        "candidates_token_count": 2,
+        "candidates_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 2
+          }
+        ],
+        "prompt_token_count": 40,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 40
+          }
+        ],
+        "thoughts_token_count": 26,
+        "total_token_count": 68
+      },
+      "tool_calls_executed": 0,
+      "observed_initial_prompt_token_delta": 0
+    },
+    {
+      "arm": "custom_rest_tools",
+      "prompt": "Reply OK without calling tools.",
+      "declared_tools": 4,
+      "model_version": "gemini-4-neon",
+      "usage": {
+        "candidates_token_count": 2,
+        "candidates_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 2
+          }
+        ],
+        "prompt_token_count": 324,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 324
+          }
+        ],
+        "thoughts_token_count": 23,
+        "total_token_count": 349
+      },
+      "tool_calls_executed": 0,
+      "observed_initial_prompt_token_delta": 284
+    },
+    {
+      "arm": "mcp_issues",
+      "prompt": "Reply OK without calling tools.",
+      "declared_tools": 11,
+      "model_version": "gemini-4-neon",
+      "usage": {
+        "candidates_token_count": 2,
+        "candidates_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 2
+          }
+        ],
+        "prompt_token_count": 4301,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 4301
+          }
+        ],
+        "thoughts_token_count": 23,
+        "total_token_count": 4326
+      },
+      "tool_calls_executed": 0,
+      "observed_initial_prompt_token_delta": 4261
+    },
+    {
+      "arm": "mcp_all",
+      "prompt": "Reply OK without calling tools.",
+      "declared_tools": 156,
+      "model_version": "gemini-4-neon",
+      "usage": {
+        "cache_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 49134
+          }
+        ],
+        "cached_content_token_count": 49134,
+        "candidates_token_count": 2,
+        "candidates_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 2
+          }
+        ],
+        "prompt_token_count": 51202,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 51202
+          }
+        ],
+        "thoughts_token_count": 15,
+        "total_token_count": 51219
+      },
+      "tool_calls_executed": 0,
+      "observed_initial_prompt_token_delta": 51162
+    }
+  ]
+}

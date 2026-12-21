@@ -1,0 +1,6 @@
+{
+  "classification": "complete adapter smoke tests; excluded from measured suite",
+  "runs": 4,
+  "strict_successes": 4,
+  "tool_errors": 0
+}

@@ -1,0 +1,16 @@
+{
+  "classification": "separate read-only wire examples after measured suite",
+  "model_calls": 0,
+  "writes": 0,
+  "rest_api_version": "2022-11-28",
+  "mcp_wire_revision": "2026-07-28",
+  "rest_operation": "GET /repos/manveer/llmclient-mcp-vs-api-benchmark/issues/3",
+  "mcp_tool": "issue_read",
+  "arguments": {
+    "method": "get",
+    "owner": "manveer",
+    "repo": "llmclient-mcp-vs-api-benchmark",
+    "issue_number": 3
+  },
+  "status": "both successful"
+}

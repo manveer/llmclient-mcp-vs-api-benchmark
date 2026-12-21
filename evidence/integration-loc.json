@@ -1,0 +1,64 @@
+{
+  "metric": "physical nonblank, non-comment source lines inside named AST regions; docstrings included",
+  "excluded": "shared HTTP/REST primitives, model loop, authorization guard, fixture setup/reset/verification, reporting and vendor code",
+  "caveat": "authored glue only, not total implementation effort; transport code is counted for MCP, shared REST primitives separately reported",
+  "arms": {
+    "deterministic_rest": {
+      "regions": [
+        {
+          "file": "fixture.py",
+          "symbol": "deterministic",
+          "start_line": 107,
+          "end_line": 114,
+          "lines": 8
+        }
+      ],
+      "lines": 8
+    },
+    "custom_rest_tools": {
+      "regions": [
+        {
+          "file": "adapters.py",
+          "symbol": "custom_catalogue",
+          "start_line": 6,
+          "end_line": 17,
+          "lines": 12
+        },
+        {
+          "file": "adapters.py",
+          "symbol": "CustomREST",
+          "start_line": 54,
+          "end_line": 68,
+          "lines": 14
+        }
+      ],
+      "lines": 26
+    },
+    "hosted_mcp": {
+      "regions": [
+        {
+          "file": "transport.py",
+          "symbol": "MCP",
+          "start_line": 113,
+          "end_line": 205,
+          "lines": 90
+        },
+        {
+          "file": "adapters.py",
+          "symbol": "HostedMCP",
+          "start_line": 71,
+          "end_line": 77,
+          "lines": 6
+        }
+      ],
+      "lines": 96
+    }
+  },
+  "shared_rest_primitives": {
+    "file": "transport.py",
+    "symbol": "REST",
+    "start_line": 72,
+    "end_line": 110,
+    "lines": 33
+  }
+}

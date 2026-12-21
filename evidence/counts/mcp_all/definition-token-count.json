@@ -1,0 +1,12 @@
+{
+  "method": "native countTokens delta with/without tools for identical prompt",
+  "declaration_json_bytes": 188456,
+  "declaration_count": 156,
+  "error": {
+    "type": "ValueError",
+    "message": "tools parameter is only supported in Gemini Enterprise Agent Platform mode, not in Gemini Developer API mode."
+  },
+  "definition_token_delta": null,
+  "serialized_json_text_tokens": 40321,
+  "fallback_method": "Native countTokens of canonical declaration JSON as plain text; not rendered tool overhead"
+}

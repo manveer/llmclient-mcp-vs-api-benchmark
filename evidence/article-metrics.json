@@ -1,0 +1,326 @@
+{
+  "scope": "per completed run; success denominator includes every measured run; pilots excluded",
+  "cached_input": "subset of prompt tokens, already included in total; not added again",
+  "timing": "task and discovery-plus-task; provider caches may be warm",
+  "arms": {
+    "deterministic_rest": {
+      "measured_runs": 5,
+      "completed_runs": 5,
+      "strict_successes": 5,
+      "tool_errors": 0,
+      "guard_violations": 0,
+      "usage": {
+        "total_token_count": {
+          "n": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "prompt_token_count": {
+          "n": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "candidates_token_count": {
+          "n": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "thoughts_token_count": {
+          "n": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cached_content_token_count": {
+          "n": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "prompt_minus_cached_input": null
+      },
+      "task_seconds": {
+        "n": 5,
+        "median": 2.132873541675508,
+        "min": 1.7218614583835006,
+        "max": 2.77484683226794
+      },
+      "total_with_discovery_seconds": {
+        "n": 5,
+        "median": 2.133037625811994,
+        "min": 1.7220531664788723,
+        "max": 2.774981500580907
+      },
+      "discovery_seconds": {
+        "n": 5,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "model_turns": {
+        "n": 5,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "n": 5,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "github_http_calls_including_discovery": {
+        "n": 5,
+        "median": 4,
+        "min": 4,
+        "max": 4
+      }
+    },
+    "custom_rest_tools": {
+      "measured_runs": 5,
+      "completed_runs": 5,
+      "strict_successes": 5,
+      "tool_errors": 0,
+      "guard_violations": 0,
+      "usage": {
+        "total_token_count": {
+          "n": 5,
+          "median": 7826,
+          "min": 7739,
+          "max": 7889
+        },
+        "prompt_token_count": {
+          "n": 5,
+          "median": 7485,
+          "min": 7460,
+          "max": 7523
+        },
+        "candidates_token_count": {
+          "n": 5,
+          "median": 148,
+          "min": 128,
+          "max": 168
+        },
+        "thoughts_token_count": {
+          "n": 5,
+          "median": 179,
+          "min": 151,
+          "max": 218
+        },
+        "cached_content_token_count": {
+          "n": 5,
+          "median": 810,
+          "min": 810,
+          "max": 810
+        },
+        "prompt_minus_cached_input": {
+          "n": 5,
+          "median": 6675,
+          "min": 6650,
+          "max": 6713
+        }
+      },
+      "task_seconds": {
+        "n": 5,
+        "median": 28.820142541080713,
+        "min": 15.524709166027606,
+        "max": 32.33206691686064
+      },
+      "total_with_discovery_seconds": {
+        "n": 5,
+        "median": 28.821244250051677,
+        "min": 15.525531750172377,
+        "max": 32.33271120861173
+      },
+      "discovery_seconds": {
+        "n": 5,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "model_turns": {
+        "n": 5,
+        "median": 3,
+        "min": 3,
+        "max": 3
+      },
+      "tool_calls": {
+        "n": 5,
+        "median": 3,
+        "min": 3,
+        "max": 3
+      },
+      "github_http_calls_including_discovery": {
+        "n": 5,
+        "median": 3,
+        "min": 3,
+        "max": 3
+      }
+    },
+    "mcp_all": {
+      "measured_runs": 5,
+      "completed_runs": 5,
+      "strict_successes": 5,
+      "tool_errors": 0,
+      "guard_violations": 0,
+      "usage": {
+        "total_token_count": {
+          "n": 5,
+          "median": 163708,
+          "min": 163687,
+          "max": 163790
+        },
+        "prompt_token_count": {
+          "n": 5,
+          "median": 162827,
+          "min": 162813,
+          "max": 162868
+        },
+        "candidates_token_count": {
+          "n": 5,
+          "median": 277,
+          "min": 276,
+          "max": 283
+        },
+        "thoughts_token_count": {
+          "n": 5,
+          "median": 605,
+          "min": 591,
+          "max": 646
+        },
+        "cached_content_token_count": {
+          "n": 5,
+          "median": 154403,
+          "min": 154403,
+          "max": 154403
+        },
+        "prompt_minus_cached_input": {
+          "n": 5,
+          "median": 8424,
+          "min": 8410,
+          "max": 8465
+        }
+      },
+      "task_seconds": {
+        "n": 5,
+        "median": 20.0652395831421,
+        "min": 18.128238833509386,
+        "max": 27.0706121660769
+      },
+      "total_with_discovery_seconds": {
+        "n": 5,
+        "median": 21.026048749685287,
+        "min": 19.077928791753948,
+        "max": 28.045664958655834
+      },
+      "discovery_seconds": {
+        "n": 5,
+        "median": 0.8998262081295252,
+        "min": 0.8680209582671523,
+        "max": 0.9260264579206705
+      },
+      "model_turns": {
+        "n": 5,
+        "median": 3,
+        "min": 3,
+        "max": 3
+      },
+      "tool_calls": {
+        "n": 5,
+        "median": 3,
+        "min": 3,
+        "max": 3
+      },
+      "github_http_calls_including_discovery": {
+        "n": 5,
+        "median": 5,
+        "min": 5,
+        "max": 5
+      }
+    },
+    "mcp_issues": {
+      "measured_runs": 5,
+      "completed_runs": 5,
+      "strict_successes": 5,
+      "tool_errors": 0,
+      "guard_violations": 0,
+      "usage": {
+        "total_token_count": {
+          "n": 5,
+          "median": 22945,
+          "min": 22902,
+          "max": 22983
+        },
+        "prompt_token_count": {
+          "n": 5,
+          "median": 22085,
+          "min": 22062,
+          "max": 22104
+        },
+        "candidates_token_count": {
+          "n": 5,
+          "median": 280,
+          "min": 274,
+          "max": 284
+        },
+        "thoughts_token_count": {
+          "n": 5,
+          "median": 581,
+          "min": 556,
+          "max": 600
+        },
+        "cached_content_token_count": {
+          "n": 5,
+          "median": 11452,
+          "min": 11452,
+          "max": 11452
+        },
+        "prompt_minus_cached_input": {
+          "n": 5,
+          "median": 10633,
+          "min": 10610,
+          "max": 10652
+        }
+      },
+      "task_seconds": {
+        "n": 5,
+        "median": 24.71966554224491,
+        "min": 22.103585375472903,
+        "max": 31.872623291797936
+      },
+      "total_with_discovery_seconds": {
+        "n": 5,
+        "median": 25.396278499625623,
+        "min": 22.79832737520337,
+        "max": 32.536616082303226
+      },
+      "discovery_seconds": {
+        "n": 5,
+        "median": 0.6715562082827091,
+        "min": 0.6435312088578939,
+        "max": 0.8109010420739651
+      },
+      "model_turns": {
+        "n": 5,
+        "median": 3,
+        "min": 3,
+        "max": 3
+      },
+      "tool_calls": {
+        "n": 5,
+        "median": 3,
+        "min": 3,
+        "max": 3
+      },
+      "github_http_calls_including_discovery": {
+        "n": 5,
+        "median": 5,
+        "min": 5,
+        "max": 5
+      }
+    }
+  }
+}
