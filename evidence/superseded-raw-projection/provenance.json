@@ -1,0 +1,30 @@
+{
+  "classification": "superseded raw-result-projection measurement",
+  "measured_runs": 20,
+  "strict_successes": 20,
+  "reason": "All 30 MCP tool results supplied duplicate text JSON and structuredContent plus 2,274 serialized metadata characters per call to the model.",
+  "new_primary": "separate corrected model-facing projection suite",
+  "old_source_sha256": {
+    "adapters.py": "2567b4b019217de1f5156f9ec3d39b49d112111f17962d6b42346e1eab3ab851",
+    "benchmark.py": "36390a43aac4b09a622c3483d665c31954500c11788569cd9d750db3f911163e",
+    "fixture.py": "1120c62d8115e04768a9e93cfa217b67d5bb9bc983c000ed806bab629d55ed49",
+    "preflight_tokens.py": "9aff34fea1121dbf9d0eb1626d4d4423c15bc6da8ec876ca2923df73eb6acaf1",
+    "provider.py": "f9ef3ad635856f8a79f48bb80f01957cda9a7a839c5baf1ff88b97d6ae9c0592",
+    "transport.py": "af85525c4010426b8e70ba736536dd6ef89af9b36f81e3aa07775df6e670cb77"
+  },
+  "unchanged_controls": [
+    "fixture",
+    "prompt",
+    "model and generation settings",
+    "guard",
+    "REST output",
+    "MCP wire client",
+    "rotated arm order",
+    "timing boundaries",
+    "reset and verification"
+  ],
+  "definition_probes": "reused exact original probes because tool declarations are unchanged; only returned model-facing MCP data changes",
+  "immutable_source_commit": "68ebf3fb9d39056e071c192f1c99fe4d36aba273",
+  "source_url": "https://github.com/manveer/llmclient-mcp-vs-api-benchmark/tree/68ebf3fb9d39056e071c192f1c99fe4d36aba273",
+  "archive_url": "https://github.com/manveer/llmclient-mcp-vs-api-benchmark/blob/68ebf3fb9d39056e071c192f1c99fe4d36aba273/evidence.zip"
+}

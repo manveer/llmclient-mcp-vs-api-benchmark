@@ -42,7 +42,7 @@ def loc(source):
     groups = {
         "deterministic_task_including_extraction": {"fixture.py": ["summary", "deterministic"]},
         "custom_tool_schemas_and_adapter": {"adapters.py": ["custom_catalogue", "CustomREST"]},
-        "mcp_tool_adapter": {"adapters.py": ["HostedMCP"]},
+        "mcp_tool_adapter": {"adapters.py": ["project_mcp_result", "HostedMCP"]},
         "rest_client_shared_by_direct_and_custom": {"transport.py": ["REST"]},
         "mcp_protocol_client": {"transport.py": ["MCP"]},
         "common_http_auth_header_redaction_and_id_validation": {"transport.py": ["HTTP", "github_token", "safe_headers", "issue_number"]},

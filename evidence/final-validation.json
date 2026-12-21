@@ -1,10 +1,29 @@
 {
+  "classification": "corrected model-facing MCP projection suite",
+  "checks": {
+    "frozen_sources_unchanged": true,
+    "twenty_runs_five_each": true,
+    "all_strict_successes": true,
+    "no_errors_or_incomplete_usage": true,
+    "agents_three_requests_three_calls": true,
+    "all_mcp_july": true,
+    "all_clean_initial_states": true,
+    "all_projections_match_raw_and_tool_results": true,
+    "thirty_recorded_mcp_projections": true,
+    "offline_replay_equals_saved_summary": true,
+    "calibration_reuse_validated": true,
+    "exact_projections_present_in_next_model_requests": true,
+    "remote_cleanup_verified": true
+  },
   "measured_runs": 20,
-  "strict_successes": 20,
-  "frozen_source_matches": true,
-  "all_starting_snapshots_have_zero_comments_and_no_triaged_label": true,
-  "model_versions_consistent": true,
-  "mcp_revision_consistent": true,
-  "offline_aggregate_matches": true,
-  "new_network_or_model_calls": 0
+  "mcp_projections": 30,
+  "source_sha256": {
+    "adapters.py": "f76f426c59a3b64e02de688cb792a841afd69f5234b66f5808acb8ee81904a71",
+    "benchmark.py": "ec6c8a3badcf9ea94127825637c4a1e2a43c3384a7cbd2308f167ef653592632",
+    "fixture.py": "1120c62d8115e04768a9e93cfa217b67d5bb9bc983c000ed806bab629d55ed49",
+    "preflight_tokens.py": "9aff34fea1121dbf9d0eb1626d4d4423c15bc6da8ec876ca2923df73eb6acaf1",
+    "provider.py": "f9ef3ad635856f8a79f48bb80f01957cda9a7a839c5baf1ff88b97d6ae9c0592",
+    "transport.py": "af85525c4010426b8e70ba736536dd6ef89af9b36f81e3aa07775df6e670cb77"
+  },
+  "all_passed": true
 }

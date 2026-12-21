@@ -1,10 +1,10 @@
 {
   "classification": "redacted public export",
   "private_originals_modified": false,
-  "files_copied": 1451,
+  "files_copied": 1020,
   "redactions": {
-    "private_provider_headers": 2173,
-    "opaque_provider_signatures": 140
+    "private_provider_headers": 1531,
+    "opaque_provider_signatures": 95
   },
   "credential_scan": "passed",
   "preserved": [

@@ -1,0 +1,60 @@
+--- raw/adapters.py
++++ projected/adapters.py
+@@ -68,10 +68,26 @@
+         raise PermissionError("Unknown or out-of-scope custom function call")
+ 
+ 
++def project_mcp_result(result):
++    """Expose one business-data representation; retain protocol completion/error status."""
++    if not isinstance(result,dict) or result.get("benchmark_error") or result.get("resultType") != "complete":
++        return result
++    projected = {key:result[key] for key in ("resultType","isError") if key in result}
++    if result.get("structuredContent") is not None:
++        projected["structuredContent"] = result["structuredContent"]
++    elif "content" in result:
++        projected["content"] = result["content"]
++    return projected
++
++
+ class HostedMCP:
+     def __init__(self, mcp, guard):
+         self.mcp, self.guard = mcp, guard
+ 
+     def execute(self, name, args):
+         self.guard.mcp(name,args)
+-        return self.mcp.call(name,args)
++        raw = self.mcp.call(name,args)
++        projected = project_mcp_result(raw)
++        self.mcp.http.recorder.event("mcp-result-projection", {"name":name,"arguments":args,
++            "raw_result":raw,"model_result":projected})
++        return projected
+--- raw/benchmark.py
++++ projected/benchmark.py
+@@ -125,7 +125,7 @@
+     """Physical nonblank/non-comment lines in explicitly named integration regions."""
+     boundaries = {"deterministic_rest":{"fixture.py":["deterministic"]},
+                   "custom_rest_tools":{"adapters.py":["custom_catalogue","CustomREST"]},
+-                  "hosted_mcp":{"transport.py":["MCP"],"adapters.py":["HostedMCP"]}}
++                  "hosted_mcp":{"transport.py":["MCP"],"adapters.py":["project_mcp_result","HostedMCP"]}}
+     report = {"metric":"physical nonblank, non-comment source lines inside named AST regions; docstrings included",
+               "excluded":"shared HTTP/REST primitives, model loop, authorization guard, fixture setup/reset/verification, reporting and vendor code",
+               "caveat":"authored glue only, not total implementation effort; transport code is counted for MCP, shared REST primitives separately reported",
+@@ -211,6 +211,7 @@
+         "auth":"one existing gh login token held in memory; credentials and session identifiers redacted",
+         "retries":"SDK attempts=1; no application HTTP/model retry; any infrastructure-side retries are outside harness visibility",
+         "comparison_limit":"purpose-built REST functions versus generic MCP catalogues; not isolation of pure protocol overhead",
++        "mcp_model_projection":"retain resultType/isError; omit _meta; structuredContent when present, otherwise content; raw result and exact projection separately recorded; projection time is inside task timer",
+         "guard":"repository and seeded issue boundary; only comment and label writes using fixture labels; no oracle assistance selecting the correct issue or preserving its labels",
+         "source_sha256":{x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(ROOT.glob("*.py"))}})
+     if args.arm:
+--- raw/public/analysis_reports.py
++++ projected/public/analysis_reports.py
+@@ -42,7 +42,7 @@
+     groups = {
+         "deterministic_task_including_extraction": {"fixture.py": ["summary", "deterministic"]},
+         "custom_tool_schemas_and_adapter": {"adapters.py": ["custom_catalogue", "CustomREST"]},
+-        "mcp_tool_adapter": {"adapters.py": ["HostedMCP"]},
++        "mcp_tool_adapter": {"adapters.py": ["project_mcp_result", "HostedMCP"]},
+         "rest_client_shared_by_direct_and_custom": {"transport.py": ["REST"]},
+         "mcp_protocol_client": {"transport.py": ["MCP"]},
+         "common_http_auth_header_redaction_and_id_validation": {"transport.py": ["HTTP", "github_token", "safe_headers", "issue_number"]},

@@ -42,14 +42,21 @@
       ]
     },
     "mcp_tool_adapter": {
-      "lines": 6,
+      "lines": 20,
       "regions": [
         {
           "file": "adapters.py",
-          "symbol": "HostedMCP",
+          "symbol": "project_mcp_result",
           "start_line": 71,
-          "end_line": 77,
-          "lines": 6
+          "end_line": 80,
+          "lines": 10
+        },
+        {
+          "file": "adapters.py",
+          "symbol": "HostedMCP",
+          "start_line": 83,
+          "end_line": 93,
+          "lines": 10
         }
       ]
     },
@@ -145,7 +152,7 @@
   "task_plus_selected_protocol_client": {
     "deterministic_rest": 49,
     "custom_rest_tools": 59,
-    "hosted_mcp": 96
+    "hosted_mcp": 110
   },
   "shared_dependencies_not_in_those_subtotals": {
     "all_paths_http_auth_redaction_id_validation": 32,

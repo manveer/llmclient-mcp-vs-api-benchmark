@@ -1,6 +1,30 @@
 {
-  "baseline_restored": true,
-  "seeded_issues": 4,
-  "remaining_comments": 0,
-  "labels_titles_bodies_states_match_manifest": true
+  "passed": true,
+  "checks": [
+    {
+      "issue": 1,
+      "comments_empty": true,
+      "labels_restored": true,
+      "content_unchanged": true
+    },
+    {
+      "issue": 2,
+      "comments_empty": true,
+      "labels_restored": true,
+      "content_unchanged": true
+    },
+    {
+      "issue": 3,
+      "comments_empty": true,
+      "labels_restored": true,
+      "content_unchanged": true
+    },
+    {
+      "issue": 4,
+      "comments_empty": true,
+      "labels_restored": true,
+      "content_unchanged": true
+    }
+  ],
+  "excluded_from_measurements": true
 }

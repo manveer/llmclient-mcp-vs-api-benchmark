@@ -125,7 +125,7 @@ def loc_report():
     """Physical nonblank/non-comment lines in explicitly named integration regions."""
     boundaries = {"deterministic_rest":{"fixture.py":["deterministic"]},
                   "custom_rest_tools":{"adapters.py":["custom_catalogue","CustomREST"]},
-                  "hosted_mcp":{"transport.py":["MCP"],"adapters.py":["HostedMCP"]}}
+                  "hosted_mcp":{"transport.py":["MCP"],"adapters.py":["project_mcp_result","HostedMCP"]}}
     report = {"metric":"physical nonblank, non-comment source lines inside named AST regions; docstrings included",
               "excluded":"shared HTTP/REST primitives, model loop, authorization guard, fixture setup/reset/verification, reporting and vendor code",
               "caveat":"authored glue only, not total implementation effort; transport code is counted for MCP, shared REST primitives separately reported",
@@ -211,6 +211,7 @@ def main():
         "auth":"one existing gh login token held in memory; credentials and session identifiers redacted",
         "retries":"SDK attempts=1; no application HTTP/model retry; any infrastructure-side retries are outside harness visibility",
         "comparison_limit":"purpose-built REST functions versus generic MCP catalogues; not isolation of pure protocol overhead",
+        "mcp_model_projection":"retain resultType/isError; omit _meta; structuredContent when present, otherwise content; raw result and exact projection separately recorded; projection time is inside task timer",
         "guard":"repository and seeded issue boundary; only comment and label writes using fixture labels; no oracle assistance selecting the correct issue or preserving its labels",
         "source_sha256":{x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(ROOT.glob("*.py"))}})
     if args.arm:

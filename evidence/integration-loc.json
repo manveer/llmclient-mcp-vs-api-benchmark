@@ -45,13 +45,20 @@
         },
         {
           "file": "adapters.py",
-          "symbol": "HostedMCP",
+          "symbol": "project_mcp_result",
           "start_line": 71,
-          "end_line": 77,
-          "lines": 6
+          "end_line": 80,
+          "lines": 10
+        },
+        {
+          "file": "adapters.py",
+          "symbol": "HostedMCP",
+          "start_line": 83,
+          "end_line": 93,
+          "lines": 10
         }
       ],
-      "lines": 96
+      "lines": 110
     }
   },
   "shared_rest_primitives": {

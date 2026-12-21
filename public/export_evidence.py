@@ -56,6 +56,7 @@ def main():
     files = [source / name for name in SOURCE_FILES]
     files += [x for x in (source / "public").rglob("*") if x.is_file() and "__pycache__" not in x.parts]
     files += [x for x in (source / "evidence").rglob("*") if x.is_file() and "__pycache__" not in x.parts]
+    files = [x for x in files if "superseded-raw-projection" not in x.parts or x.name == "provenance.json"]
     for path in files:
         data = path.read_bytes()
         if any(secret.encode() in data for secret in secrets):

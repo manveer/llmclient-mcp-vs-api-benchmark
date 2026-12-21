@@ -44,15 +44,15 @@
       },
       "task_seconds": {
         "n": 5,
-        "median": 2.132873541675508,
-        "min": 1.7218614583835006,
-        "max": 2.77484683226794
+        "median": 2.239460083656013,
+        "min": 1.6976471254602075,
+        "max": 2.40685816667974
       },
       "total_with_discovery_seconds": {
         "n": 5,
-        "median": 2.133037625811994,
-        "min": 1.7220531664788723,
-        "max": 2.774981500580907
+        "median": 2.2395827090367675,
+        "min": 1.69779041595757,
+        "max": 2.406991791911423
       },
       "discovery_seconds": {
         "n": 5,
@@ -88,26 +88,26 @@
       "usage": {
         "total_token_count": {
           "n": 5,
-          "median": 7826,
-          "min": 7739,
-          "max": 7889
+          "median": 7783,
+          "min": 7703,
+          "max": 7895
         },
         "prompt_token_count": {
           "n": 5,
-          "median": 7485,
-          "min": 7460,
-          "max": 7523
+          "median": 7486,
+          "min": 7441,
+          "max": 7528
         },
         "candidates_token_count": {
           "n": 5,
           "median": 148,
-          "min": 128,
-          "max": 168
+          "min": 139,
+          "max": 154
         },
         "thoughts_token_count": {
           "n": 5,
-          "median": 179,
-          "min": 151,
+          "median": 158,
+          "min": 115,
           "max": 218
         },
         "cached_content_token_count": {
@@ -118,22 +118,22 @@
         },
         "prompt_minus_cached_input": {
           "n": 5,
-          "median": 6675,
-          "min": 6650,
-          "max": 6713
+          "median": 6676,
+          "min": 6631,
+          "max": 6718
         }
       },
       "task_seconds": {
         "n": 5,
-        "median": 28.820142541080713,
-        "min": 15.524709166027606,
-        "max": 32.33206691686064
+        "median": 20.306435834616423,
+        "min": 14.547094416804612,
+        "max": 31.81826345808804
       },
       "total_with_discovery_seconds": {
         "n": 5,
-        "median": 28.821244250051677,
-        "min": 15.525531750172377,
-        "max": 32.33271120861173
+        "median": 20.30980433244258,
+        "min": 14.561759416945279,
+        "max": 31.818850750103593
       },
       "discovery_seconds": {
         "n": 5,
@@ -169,58 +169,58 @@
       "usage": {
         "total_token_count": {
           "n": 5,
-          "median": 163708,
-          "min": 163687,
-          "max": 163790
+          "median": 157079,
+          "min": 157072,
+          "max": 157096
         },
         "prompt_token_count": {
           "n": 5,
-          "median": 162827,
-          "min": 162813,
-          "max": 162868
+          "median": 156177,
+          "min": 156175,
+          "max": 156184
         },
         "candidates_token_count": {
           "n": 5,
-          "median": 277,
-          "min": 276,
-          "max": 283
+          "median": 280,
+          "min": 278,
+          "max": 284
         },
         "thoughts_token_count": {
           "n": 5,
-          "median": 605,
-          "min": 591,
-          "max": 646
+          "median": 622,
+          "min": 617,
+          "max": 628
         },
         "cached_content_token_count": {
           "n": 5,
-          "median": 154403,
-          "min": 154403,
-          "max": 154403
+          "median": 148935,
+          "min": 148341,
+          "max": 148941
         },
         "prompt_minus_cached_input": {
           "n": 5,
-          "median": 8424,
-          "min": 8410,
-          "max": 8465
+          "median": 7244,
+          "min": 7242,
+          "max": 7834
         }
       },
       "task_seconds": {
         "n": 5,
-        "median": 20.0652395831421,
-        "min": 18.128238833509386,
-        "max": 27.0706121660769
+        "median": 23.949550832621753,
+        "min": 20.074945124797523,
+        "max": 36.17065849993378
       },
       "total_with_discovery_seconds": {
         "n": 5,
-        "median": 21.026048749685287,
-        "min": 19.077928791753948,
-        "max": 28.045664958655834
+        "median": 24.885912417434156,
+        "min": 20.99810320790857,
+        "max": 37.14637633226812
       },
       "discovery_seconds": {
         "n": 5,
-        "median": 0.8998262081295252,
-        "min": 0.8680209582671523,
-        "max": 0.9260264579206705
+        "median": 0.9170382497832179,
+        "min": 0.8552863746881485,
+        "max": 1.0643427902832627
       },
       "model_turns": {
         "n": 5,
@@ -250,58 +250,58 @@
       "usage": {
         "total_token_count": {
           "n": 5,
-          "median": 22945,
-          "min": 22902,
-          "max": 22983
+          "median": 16303,
+          "min": 16196,
+          "max": 16313
         },
         "prompt_token_count": {
           "n": 5,
-          "median": 22085,
-          "min": 22062,
-          "max": 22104
+          "median": 15429,
+          "min": 15377,
+          "max": 15434
         },
         "candidates_token_count": {
           "n": 5,
-          "median": 280,
-          "min": 274,
-          "max": 284
+          "median": 281,
+          "min": 276,
+          "max": 282
         },
         "thoughts_token_count": {
           "n": 5,
-          "median": 581,
-          "min": 556,
-          "max": 600
+          "median": 592,
+          "min": 538,
+          "max": 597
         },
         "cached_content_token_count": {
           "n": 5,
-          "median": 11452,
-          "min": 11452,
-          "max": 11452
+          "median": 5390,
+          "min": 5390,
+          "max": 5390
         },
         "prompt_minus_cached_input": {
           "n": 5,
-          "median": 10633,
-          "min": 10610,
-          "max": 10652
+          "median": 10039,
+          "min": 9987,
+          "max": 10044
         }
       },
       "task_seconds": {
         "n": 5,
-        "median": 24.71966554224491,
-        "min": 22.103585375472903,
-        "max": 31.872623291797936
+        "median": 28.426225417293608,
+        "min": 17.712120208889246,
+        "max": 35.37355037499219
       },
       "total_with_discovery_seconds": {
         "n": 5,
-        "median": 25.396278499625623,
-        "min": 22.79832737520337,
-        "max": 32.536616082303226
+        "median": 29.144448249600828,
+        "min": 18.419189166277647,
+        "max": 36.14210862480104
       },
       "discovery_seconds": {
         "n": 5,
-        "median": 0.6715562082827091,
-        "min": 0.6435312088578939,
-        "max": 0.8109010420739651
+        "median": 0.7134156245738268,
+        "min": 0.663916083984077,
+        "max": 0.8485862910747528
       },
       "model_turns": {
         "n": 5,

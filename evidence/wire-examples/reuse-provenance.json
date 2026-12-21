@@ -1,0 +1,8 @@
+{
+  "source": "original suite separate post-task read-only captures",
+  "original_commit": "68ebf3fb9d39056e071c192f1c99fe4d36aba273",
+  "current_transport_matches_original_byte_for_byte": true,
+  "transport_sha256": "af85525c4010426b8e70ba736536dd6ef89af9b36f81e3aa07775df6e670cb77",
+  "new_calls_for_this_copy": 0,
+  "excluded_from_both_measured_suites": true
+}

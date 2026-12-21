@@ -68,10 +68,26 @@ class CustomREST:
         raise PermissionError("Unknown or out-of-scope custom function call")
 
 
+def project_mcp_result(result):
+    """Expose one business-data representation; retain protocol completion/error status."""
+    if not isinstance(result,dict) or result.get("benchmark_error") or result.get("resultType") != "complete":
+        return result
+    projected = {key:result[key] for key in ("resultType","isError") if key in result}
+    if result.get("structuredContent") is not None:
+        projected["structuredContent"] = result["structuredContent"]
+    elif "content" in result:
+        projected["content"] = result["content"]
+    return projected
+
+
 class HostedMCP:
     def __init__(self, mcp, guard):
         self.mcp, self.guard = mcp, guard
 
     def execute(self, name, args):
         self.guard.mcp(name,args)
-        return self.mcp.call(name,args)
+        raw = self.mcp.call(name,args)
+        projected = project_mcp_result(raw)
+        self.mcp.http.recorder.event("mcp-result-projection", {"name":name,"arguments":args,
+            "raw_result":raw,"model_result":projected})
+        return projected

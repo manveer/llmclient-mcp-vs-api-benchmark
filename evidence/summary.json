@@ -7,14 +7,14 @@
     "verification_unknown": 0,
     "usage_incomplete_runs": 0,
     "task_seconds": {
-      "median": 2.132873541675508,
-      "min": 1.7218614583835006,
-      "max": 2.77484683226794
+      "median": 2.239460083656013,
+      "min": 1.6976471254602075,
+      "max": 2.40685816667974
     },
     "total_with_discovery_seconds": {
-      "median": 2.133037625811994,
-      "min": 1.7220531664788723,
-      "max": 2.774981500580907
+      "median": 2.2395827090367675,
+      "min": 1.69779041595757,
+      "max": 2.406991791911423
     },
     "discovery_seconds": {
       "median": 0,
@@ -61,14 +61,14 @@
     "verification_unknown": 0,
     "usage_incomplete_runs": 0,
     "task_seconds": {
-      "median": 28.820142541080713,
-      "min": 15.524709166027606,
-      "max": 32.33206691686064
+      "median": 20.306435834616423,
+      "min": 14.547094416804612,
+      "max": 31.81826345808804
     },
     "total_with_discovery_seconds": {
-      "median": 28.821244250051677,
-      "min": 15.525531750172377,
-      "max": 32.33271120861173
+      "median": 20.30980433244258,
+      "min": 14.561759416945279,
+      "max": 31.818850750103593
     },
     "discovery_seconds": {
       "median": 0,
@@ -106,11 +106,11 @@
       "max": 0
     },
     "usage_totals": {
-      "prompt_token_count": 37447,
-      "candidates_token_count": 749,
-      "thoughts_token_count": 912,
-      "total_token_count": 39108,
-      "cached_content_token_count": 4050
+      "thoughts_token_count": 821,
+      "candidates_token_count": 737,
+      "prompt_token_count": 37419,
+      "cached_content_token_count": 4050,
+      "total_token_count": 38977
     }
   },
   "mcp_all": {
@@ -121,19 +121,19 @@
     "verification_unknown": 0,
     "usage_incomplete_runs": 0,
     "task_seconds": {
-      "median": 20.0652395831421,
-      "min": 18.128238833509386,
-      "max": 27.0706121660769
+      "median": 23.949550832621753,
+      "min": 20.074945124797523,
+      "max": 36.17065849993378
     },
     "total_with_discovery_seconds": {
-      "median": 21.026048749685287,
-      "min": 19.077928791753948,
-      "max": 28.045664958655834
+      "median": 24.885912417434156,
+      "min": 20.99810320790857,
+      "max": 37.14637633226812
     },
     "discovery_seconds": {
-      "median": 0.8998262081295252,
-      "min": 0.8680209582671523,
-      "max": 0.9260264579206705
+      "median": 0.9170382497832179,
+      "min": 0.8552863746881485,
+      "max": 1.0643427902832627
     },
     "model_turns": {
       "median": 3,
@@ -166,11 +166,11 @@
       "max": 0
     },
     "usage_totals": {
-      "prompt_token_count": 814180,
-      "candidates_token_count": 1395,
-      "thoughts_token_count": 3067,
-      "total_token_count": 818642,
-      "cached_content_token_count": 772015
+      "thoughts_token_count": 3110,
+      "candidates_token_count": 1402,
+      "prompt_token_count": 780892,
+      "cached_content_token_count": 743495,
+      "total_token_count": 785404
     }
   },
   "mcp_issues": {
@@ -181,19 +181,19 @@
     "verification_unknown": 0,
     "usage_incomplete_runs": 0,
     "task_seconds": {
-      "median": 24.71966554224491,
-      "min": 22.103585375472903,
-      "max": 31.872623291797936
+      "median": 28.426225417293608,
+      "min": 17.712120208889246,
+      "max": 35.37355037499219
     },
     "total_with_discovery_seconds": {
-      "median": 25.396278499625623,
-      "min": 22.79832737520337,
-      "max": 32.536616082303226
+      "median": 29.144448249600828,
+      "min": 18.419189166277647,
+      "max": 36.14210862480104
     },
     "discovery_seconds": {
-      "median": 0.6715562082827091,
-      "min": 0.6435312088578939,
-      "max": 0.8109010420739651
+      "median": 0.7134156245738268,
+      "min": 0.663916083984077,
+      "max": 0.8485862910747528
     },
     "model_turns": {
       "median": 3,
@@ -226,11 +226,11 @@
       "max": 0
     },
     "usage_totals": {
-      "prompt_token_count": 110423,
+      "thoughts_token_count": 2908,
       "candidates_token_count": 1400,
-      "thoughts_token_count": 2897,
-      "total_token_count": 114720,
-      "cached_content_token_count": 57260
+      "prompt_token_count": 77095,
+      "cached_content_token_count": 26950,
+      "total_token_count": 81403
     }
   }
 }

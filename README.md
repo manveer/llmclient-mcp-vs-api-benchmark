@@ -1,10 +1,12 @@
 # GitHub issue triage: REST, function tools and hosted MCP
 
-The complete redacted trace set is in `evidence.zip`; small reports, failed-pilot records and captured wire examples are also available directly under `evidence/`. Run `unzip -n evidence.zip` before the offline report commands below. `ARCHIVE.json` records its size, file count and checksum. The archive includes the full request histories/catalogue snapshots once in the distribution, preserving reproducibility without thousands of duplicate loose files.
+> Full redacted corrected-suite traces are in `evidence.zip`; small reports and wire examples are also available as ordinary files. Extract the archive into a fresh directory for offline replay. The original raw-result suite is preserved at the immutable commit linked below.
 
 > Public evidence copy: authorization/session headers were redacted during capture; provider thought text, opaque signatures and private proxy/account headers are redacted in this export. Private originals remain unchanged. Usage metrics, model versions, method/status, tool arguments and results are preserved. Exported model histories cannot be replayed verbatim because opaque signatures were removed.
 
 Supporting source and evidence for [llmclient's MCP vs API comparison](https://llmclient.dev/mcp-vs-api/). This is one controlled synthetic task, not a general model, API or MCP performance ranking.
+
+This is the corrected comparison using an explicit model-facing MCP result projection. The [original raw-result suite and source](https://github.com/manveer/llmclient-mcp-vs-api-benchmark/tree/68ebf3fb9d39056e071c192f1c99fe4d36aba273) remain immutable, including their [evidence archive](https://github.com/manveer/llmclient-mcp-vs-api-benchmark/blob/68ebf3fb9d39056e071c192f1c99fe4d36aba273/evidence.zip). All 20 original tasks passed, but their MCP inputs included duplicate business data plus host metadata. They are superseded as the article's primary comparison; the aggregates in this revision include only the separate 20-run corrected suite.
 
 ## Task and configurations
 
@@ -19,13 +21,15 @@ Five rounds rotate these four configurations:
 
 The custom wrapper prefilters and sorts open bugs and provides an additive label operation. GitHub's generic tools expose broader arguments and `issue_write` replaces the label set. This is a practical comparison of integration configurations, not an experiment isolating the cost of the MCP wire format. GitHub's MCP issue listing may use GraphQL internally; equivalent GitHub operations do not imply identical REST endpoints or response shapes.
 
+For complete MCP results, the agent receives `resultType`, `isError` when present, and one business-data representation: `structuredContent` when present, otherwise `content`. The projection omits `_meta` and the duplicate text rendering when structured data is available. All 30 original MCP results contained text JSON exactly equal to `structuredContent`, plus 2,274 serialized metadata characters each. Every corrected call logs the original raw result and exact model-facing projection. Non-complete results and benchmark transport errors pass through unchanged. REST output, task, fixture, model settings, scope guard and wire client are unchanged. The projection and its logging occur inside the task timer.
+
 The common task prompt, settings, runtime and source-file hashes are in `evidence/methodology.json`. Every measured model response records its returned model version. Temperature 0 and seed 7 do not guarantee identical behavior from a remote service. The agent can make at most 12 model requests. Tool calls in a returned batch execute sequentially.
 
 ## Timing, token accounting and success
 
 Task wall time starts after catalogue discovery and adapter construction, and stops at script or agent completion. A separate total includes discovery; fixture reset and independent verification are outside both timers. Network, provider load and caching are not controlled. Five observations per configuration support descriptions of this task, not population-wide significance claims.
 
-`evidence/initial-overhead.json` reports actual `generate_content` prompt-token differences from the same no-tools prompt, `Reply OK without calling tools.` No requested tool was executed in those calls. This is observed initial tool-declaration overhead for the recorded provider/configuration, not a bill or a universal tokenizer constant. Preflight calls occurred before measured runs and may warm provider caches.
+`evidence/initial-overhead.json` reports actual `generate_content` prompt-token differences from the same no-tools prompt, `Reply OK without calling tools.` No requested tool was executed in those calls. This is observed initial tool-declaration overhead for the recorded provider/configuration, not a bill or a universal tokenizer constant. The corrected suite reuses the original probes: only the returned MCP result projection changed. `evidence/calibration-reuse-validation.json` compares the actual captured declaration mappings and first task-response input counts across both suites. Preflight calls, smoke tasks and the original suite occurred before the corrected measurements and may warm provider caches.
 
 `evidence/counts/` also records catalogue JSON bytes and native `count_tokens` counts of serialized JSON **as plain text**. The installed SDK rejected a tools-aware `count_tokens` configuration; that failure is retained. Plain-text schema tokens are not provider-rendered function-definition overhead.
 
@@ -41,16 +45,15 @@ The execution guard limits writes to the owned repository's four seeded issues a
 - `evidence/article-metrics.json`: per-completed-run medians/ranges for timing and each usage field, derived by `public/analysis_reports.py`. Component medians are independent and need not sum to the median total.
 - `evidence/runs/`: model inputs/outputs, tool arguments/results, redacted HTTP exchanges, resets, before/after snapshots, verification and result records for every measured run.
 - `evidence/setup/`: fixture creation captures and manifest.
-- `evidence/initial-overhead/`, `initial-overhead.json`: no-execution provider overhead probes.
+- `evidence/initial-overhead/`, `initial-overhead.json`: original no-execution provider overhead probes reused by the corrected suite; `calibration-reuse-validation.json` records declaration hashes, first-response input counts and source provenance.
 - `evidence/counts/`: catalogue discovery, JSON byte counts and supplementary text-token counts.
 - `evidence/preflight-mcp-*`: the initial hosted protocol/catalogue and model acceptance probes.
-- `evidence/pilots/accounting-list-result/`: retained failed pilot, original source and captures. The first batch stopped after a post-task reporting error assumed all tool results were objects; a REST list result was an array. Both completed remote verifications passed. The corrected complete suite is separate. No MCP measured arm had started in that pilot; the custom pilot's lost in-process wall-time value is explicitly unknown.
-- `evidence/pilots/parameter-header-integration/`: retained integration pilot. Hosted calls rejected missing schema-directed `Mcp-Param-*` headers; the client was corrected. The next run was interrupted after that diagnosis, and its pending provider usage is unknown. These are client integration failures, not measured evidence of MCP or provider reliability.
-- `evidence/parameter-header-preflight/`: successful read-only hosted call after correcting the parameter headers.
-- `evidence/pilots/adapter-smoke/`: one complete task per configuration, checked before the final repeated suite and excluded from its aggregates.
+- The immutable original commit linked above retains the initial `accounting-list-result` and `parameter-header-integration` pilots, the successful read-only header check and the four complete adapter smoke tasks. The reporting bug and missing parameter-header failures were client-integration defects, not protocol reliability measurements. Interrupted provider usage remains explicitly unknown. None of those pilots or the superseded raw-result suite enter the current aggregates.
+- `evidence/projection-change.diff`, `projection-validation.json`: the exact change and checks against all 30 original MCP tool results plus completion/error fallback cases. Definition probes are inherited unchanged because the correction changes tool results, not declarations.
+- `evidence/superseded-raw-projection/provenance.json`: original source hashes, correction rationale and immutable source/archive references. The old full archive is linked rather than duplicated in this distribution.
 - `evidence/integration-loc.json`: exact files, symbols and physical line boundaries for the authored integration glue, with shared REST primitives separately counted.
-- `evidence/integration-loc-inclusive.json`: supplementary source scopes that include the deterministic extraction helper omitted from the original count. Task-specific regions are 16 lines for deterministic extraction/sequence, 26 for custom schemas/adapter and 6 for the MCP adapter; REST primitives add 33 lines and the handwritten MCP client adds 90. Shared HTTP/auth/validation (32 lines) and agent schema projection (9) are separately itemized. These subtotals do not include the shared model loop or benchmark instrumentation.
-- `evidence/wire-examples/`: separate successful REST issue GET and MCP `issue_read` captures after the measured suite; these read-only examples made no model calls and are excluded from task metrics.
+- `evidence/integration-loc-inclusive.json`: supplementary source scopes that include the deterministic extraction helper omitted from the first counting scope. Task-specific regions are 16 lines for deterministic extraction/sequence, 26 for custom schemas/adapter and 20 for the MCP projection/adapter; REST primitives add 33 lines and the handwritten MCP client adds 90. Shared HTTP/auth/validation (32 lines) and agent schema projection (9) are separately itemized. These subtotals do not include the shared model loop or benchmark instrumentation.
+- `evidence/wire-examples/`: separate successful REST issue GET and MCP `issue_read` captures made after the original suite. They remain valid examples of the unchanged wire client; `reuse-provenance.json` records the source comparison. These read-only examples made no model calls and are excluded from both suites' task metrics.
 - `evidence/cleanup/`: removal of recorded benchmark comments and restoration of seeded labels after measurements and wire examples.
 
 The LOC metric excludes the shared model loop, common HTTP machinery, authorization guard, fixtures, verification, reporting and GitHub's server implementation. MCP transport code is authored directly in this harness rather than delegated to an SDK. These counts describe this source, not universal implementation effort or vendor code size.
@@ -73,11 +76,13 @@ Official references:
 
 ## Reproducing a new run
 
-The published aggregates can be recomputed without network access, AEO or provider dependencies:
+The published aggregates can be recomputed without network access, AEO or provider dependencies. Extract `evidence.zip` into a fresh directory so an older checkout's untracked raw-result runs cannot mix with the corrected suite. Choose a new destination if `replay-data` already exists:
 
 ```sh
-python3 public/replay_report.py evidence
-python3 public/analysis_reports.py evidence
+unzip -n evidence.zip -d replay-data
+python3 public/replay_report.py replay-data/evidence
+python3 public/analysis_reports.py replay-data/evidence
+python3 public/validate_calibration.py replay-data/evidence
 ```
 
 `public/run_standalone.py` is a separate runnable port for a fresh test. It uses the official `google-genai` client directly and an environment API key, not the private metering/proxy adapter used for the published measurements. It was not used to generate these results. It reproduces fixture setup, supplementary token counts, the four initial prompt-overhead probes and task runs. It requires an explicitly selected different repository with admin permission, refuses an existing output directory, prohibits the published fixture (including case variants and canonical aliases), and lets the original setup refuse repositories with existing issues. It copies the measured source into the new directory and overrides the repository selection and provider adapter at runtime. The unchanged overhead script reads fresh catalogue copies from the count-discovery stage; its model factory is overridden to use the requested `--model`. These differences are recorded in `public-port.json`.

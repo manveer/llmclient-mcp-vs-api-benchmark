@@ -3,3 +3,4 @@
 __pycache__/
 .ai_cache/
 .embeddings_cache/
+replay-data/
